@@ -109,7 +109,7 @@ function utf8Bytes(s) {
 function quoteBytes(bytes) {
   let out = '"';
   for (const b of bytes) {
-    if (b >= 0x80 || b < 0x20) out += `\\x${b.toString(16).padStart(2, '0')}`;
+    if (b >= 0x7f || b < 0x20) out += `\\x${b.toString(16).padStart(2, '0')}`;
     else if (b === 0x22 || b === 0x5c) out += `\\${String.fromCharCode(b)}`;
     else out += String.fromCharCode(b);
   }
