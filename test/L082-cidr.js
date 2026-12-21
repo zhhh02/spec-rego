@@ -150,3 +150,10 @@ test('parseCIDR and parseIP exports hold Go byte lengths', () => {
   assert.equal(parseIP('010.1.2.3'), null);
   assert.equal(parseIP('fe80::1%eth0'), null);
 });
+
+test('ellipsis must compress at least one group', () => {
+  for (const bad of ['::1:2:3:4:5:6:7:8/64', '1:2:3:4:5:6:7:8::/64',
+    '1:2:3:4:5:6:7::8/64', '1:2:3:4:5:6::1.2.3.4/64']) {
+    assert.deepEqual(value(`net.cidr_is_valid("${bad}")`), [false]);
+  }
+});

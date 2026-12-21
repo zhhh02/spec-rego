@@ -107,6 +107,7 @@ function parseIPv6(s) {
   if (ellipsis < 0) {
     if (i !== 16) return null;
   } else {
+    if (i === 16) return null;
     const shift = 16 - i;
     for (let j = i - 1; j >= ellipsis; j--) ip[j + shift] = ip[j];
     for (let j = ellipsis + shift - 1; j >= ellipsis; j--) ip[j] = 0;
