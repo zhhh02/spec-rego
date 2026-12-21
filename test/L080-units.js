@@ -84,6 +84,7 @@ test('the amount: signs, dots and scientific notation against the exa unit', () 
   assert.deepEqual(value('units.parse("5.K")'), [5000]);
   assert.deepEqual(value('units.parse("1e3K")'), [1000000]);
   assert.deepEqual(value('units.parse("1e+3K")'), [1000000]);
+  assert.deepEqual(value('units.parse_bytes("1e+3KB")'), [1000000]);
   assert.deepEqual(value('units.parse_bytes("1e-2KB")'), [10]);
   assert.deepEqual(value('units.parse("5E")'), [5000000000000000000]);
   assert.deepEqual(value('units.parse("1e3e")'), [1000000000000000000000]);
