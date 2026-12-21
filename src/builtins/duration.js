@@ -54,7 +54,7 @@ function quote(s) {
                 0x80 | (cp & 0x3f),
               ];
       for (const b of bytes) out += `\\x${b.toString(16).padStart(2, '0')}`;
-    } else if (cp < 0x20) out += `\\x${cp.toString(16).padStart(2, '0')}`;
+    } else if (cp < 0x20 || cp === 0x7f) out += `\\x${cp.toString(16).padStart(2, '0')}`;
     else if (ch === '"' || ch === '\\') out += `\\${ch}`;
     else out += ch;
   }
